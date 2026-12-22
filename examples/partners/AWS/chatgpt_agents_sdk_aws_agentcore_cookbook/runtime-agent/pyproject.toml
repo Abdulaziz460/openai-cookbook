@@ -27,6 +27,13 @@ dev = [
 
 [tool.uv]
 package = false
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.14.0",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.14.0/e448b6bb-94aa-43f0-b4a8-37f659727e13/79615dc5-5754-40eb-a792-051e319cc246/anyio-4.14.0-py3-none-any.whl" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
